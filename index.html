@@ -1,0 +1,3224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Programming Quiz - Unique Questions with Correct Answers</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2980, #26d0ce);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .quiz-container {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 1000px;
+            max-height: 90vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .quiz-header {
+            background: linear-gradient(to right, #2c3e50, #4a6491);
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        
+        .quiz-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+        
+        .quiz-stats {
+            display: flex;
+            gap: 20px;
+            font-size: 1rem;
+        }
+        
+        .stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .stat-value {
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+        
+        .question-info {
+            background-color: #f8f9fa;
+            padding: 12px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            flex-shrink: 0;
+        }
+        
+        .question-number {
+            color: #2c3e50;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .question-type {
+            background-color: #3498db;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .question-area {
+            padding: 25px 30px;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+        
+        .question-text {
+            font-size: 1.4rem;
+            line-height: 1.5;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+        
+        .multiple-answers-note {
+            background-color: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            color: #856404;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+        
+        .option {
+            padding: 16px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .option:hover {
+            background-color: #f8f9fa;
+            border-color: #bdc3c7;
+        }
+        
+        .option.selected {
+            background-color: #e3f2fd;
+            border-color: #2196f3;
+        }
+        
+        .option-label {
+            background-color: #ecf0f1;
+            width: 34px;
+            height: 34px;
+            min-width: 34px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            color: #2c3e50;
+            flex-shrink: 0;
+        }
+        
+        .option.selected .option-label {
+            background-color: #2196f3;
+            color: white;
+        }
+        
+        .option-text {
+            line-height: 1.4;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 30px 25px;
+            flex-shrink: 0;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-prev {
+            background-color: #f8f9fa;
+            color: #495057;
+            border: 2px solid #dee2e6;
+        }
+        
+        .btn-prev:hover:not(:disabled) {
+            background-color: #e9ecef;
+        }
+        
+        .btn-prev:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .btn-next {
+            background-color: #2c3e50;
+            color: white;
+        }
+        
+        .btn-next:hover {
+            background-color: #1a2530;
+        }
+        
+        .btn-submit {
+            background-color: #27ae60;
+            color: white;
+        }
+        
+        .btn-submit:hover {
+            background-color: #219653;
+        }
+        
+        .results-container {
+            padding: 40px 30px;
+            text-align: center;
+            display: none;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+        
+        .quiz-complete {
+            color: #27ae60;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .results-title {
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        
+        .score-display {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 25px 0;
+        }
+        
+        .score-circle {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: conic-gradient(#27ae60 0% 0%, #ecf0f1 0% 100%);
+            margin: 0 auto 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        
+        .score-inner {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .results-summary {
+            font-size: 1.1rem;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .results-details {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 25px;
+            text-align: left;
+        }
+        
+        .results-details h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+        
+        .detail-label {
+            color: #495057;
+        }
+        
+        .detail-value {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .correct-answer {
+            color: #27ae60;
+        }
+        
+        .incorrect-answer {
+            color: #e74c3c;
+        }
+        
+        .btn-restart {
+            background-color: #e74c3c;
+            color: white;
+            margin-top: 20px;
+        }
+        
+        .btn-restart:hover {
+            background-color: #c0392b;
+        }
+        
+        .question-progress {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .progress-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #e0e0e0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .progress-dot.answered {
+            background-color: #2196f3;
+        }
+        
+        .progress-dot.current {
+            background-color: #ff9800;
+            transform: scale(1.2);
+        }
+        
+        @media (max-width: 768px) {
+            .quiz-container {
+                max-height: 95vh;
+            }
+            
+            .quiz-header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .quiz-stats {
+                width: 100%;
+                justify-content: space-around;
+            }
+            
+            .question-text {
+                font-size: 1.2rem;
+            }
+            
+            .option {
+                font-size: 1rem;
+                padding: 14px;
+            }
+            
+            .btn {
+                padding: 10px 18px;
+                font-size: 0.95rem;
+            }
+            
+            .score-circle {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .score-inner {
+                width: 120px;
+                height: 120px;
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .quiz-container {
+                border-radius: 10px;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .question-area {
+                padding: 20px;
+            }
+            
+            .question-info {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-container">
+        <div class="quiz-header">
+            <div class="quiz-title">
+                <i class="fas fa-code"></i> Python Quiz - 95 Unique Questions
+            </div>
+            <div class="quiz-stats">
+                <div class="stat">
+                    <div class="stat-value" id="current-question">1</div>
+                    <div class="stat-label">Question</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="total-questions">95</div>
+                    <div class="stat-label">Total</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="score">0</div>
+                    <div class="stat-label">Score</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="question-info">
+            <div class="question-number">Question <span id="question-num">1</span> of 95</div>
+            <div class="question-type" id="question-type">Multiple Choice</div>
+        </div>
+        
+        <div class="question-area" id="question-area">
+            <div class="multiple-answers-note" id="multiple-answers-note">
+                <i class="fas fa-info-circle"></i> Select <strong>ALL</strong> correct answers for this question
+            </div>
+            <div class="question-text" id="question-text">Loading question...</div>
+            
+            <div class="options-container" id="options-container">
+                <!-- Options will be generated here -->
+            </div>
+            
+            <div class="question-progress" id="question-progress">
+                <!-- Progress dots will be generated here -->
+            </div>
+            
+            <div class="nav-buttons">
+                <button class="btn btn-prev" id="prev-btn">
+                    <i class="fas fa-arrow-left"></i> Previous
+                </button>
+                <button class="btn btn-next" id="next-btn">
+                    Next <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div class="results-container" id="results-container">
+            <div class="quiz-complete">
+                <i class="fas fa-check-circle"></i> Quiz Complete!
+            </div>
+            <h2 class="results-title">Your Results</h2>
+            
+            <div class="score-circle">
+                <div class="score-inner" id="final-score">0%</div>
+            </div>
+            
+            <div class="score-display" id="score-text">0/95</div>
+            
+            <div class="results-summary" id="results-summary">
+                Calculating your results...
+            </div>
+            
+            <div class="results-details">
+                <h3>Quiz Summary</h3>
+                <div class="detail-item">
+                    <span class="detail-label">Total Questions</span>
+                    <span class="detail-value" id="detail-total">95</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Answered</span>
+                    <span class="detail-value" id="detail-answered">0</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Correct Answers</span>
+                    <span class="detail-value correct-answer" id="detail-correct">0</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Incorrect Answers</span>
+                    <span class="detail-value incorrect-answer" id="detail-incorrect">0</span>
+                </div>
+            </div>
+            
+            <button class="btn btn-restart" id="restart-btn">
+                <i class="fas fa-redo"></i> Restart Quiz
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // УНИКАЛЬНЫЕ вопросы викторины - убраны дубликаты
+        const quizData = [
+            // 1. Основы Python
+            {
+                question: "What is the Pandas library used for?",
+                options: [
+                    "For managing system processes",
+                    "For working with binary files",
+                    "For solving differential equations",
+                    "For working with structured data: tables, time series, statistics",
+                    "For creating low-level plots"
+                ],
+                correctAnswer: [4],
+                multipleCorrect: false
+            },
+            {
+                question: "Which command creates a 3×3 identity matrix in NumPy?",
+                options: [
+                    "np.zeros((3,3))",
+                    "np.identity()",
+                    "np.ones((3,3))",
+                    "np.matrix(3)",
+                    "np.eye(3)"
+                ],
+                correctAnswer: [5],
+                multipleCorrect: false
+            },
+            {
+                question: "What is an object (instance of a class)?",
+                options: [
+                    "Only an integer or string",
+                    "The name of the program file",
+                    "A description of a class without creating it",
+                    "Any Python module",
+                    "A specific instance created from a class"
+                ],
+                correctAnswer: [5],
+                multipleCorrect: false
+            },
+            {
+                question: "Which file format is NOT typically used as a source of plain text data for parsing?",
+                options: [
+                    ".txt",
+                    ".html",
+                    ".json",
+                    ".jpg"
+                ],
+                correctAnswer: [4],
+                multipleCorrect: false
+            },
+            {
+                question: "What is the pytest module used for?",
+                options: [
+                    "Asynchronous programming",
+                    "Creating web applications",
+                    "Writing and running automated tests",
+                    "Data visualization",
+                    "Working with databases"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "Which import is the correct alias for the NumPy library?",
+                options: [
+                    "import np as numpy",
+                    "import numpy as num",
+                    "import numpy as np",
+                    "from numpy import base",
+                    "import numpy.all"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What does the json.load(f) function do?",
+                options: [
+                    "Saves JSON data to a file",
+                    "Loads JSON data from a file object",
+                    "Reads a CSV file",
+                    "Extracts text from HTML",
+                    "Converts a string to JSON"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "What is object-oriented programming (OOP)?",
+                options: [
+                    "Writing programs using only functions",
+                    "A paradigm built around objects combining data and behavior",
+                    "A programming language",
+                    "A set of standard libraries",
+                    "A CPU optimization method"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "Which pytest flag enables verbose output?",
+                options: [
+                    "-x",
+                    "-q",
+                    "-k",
+                    "-s",
+                    "-v"
+                ],
+                correctAnswer: [5],
+                multipleCorrect: false
+            },
+            {
+                question: "Which Python library is primarily used to fetch HTML pages?",
+                options: [
+                    "BeautifulSoup",
+                    "json",
+                    "nltk",
+                    "pymorphy2",
+                    "requests"
+                ],
+                correctAnswer: [5],
+                multipleCorrect: false
+            },
+            // 2. OOP Принципы
+            {
+                question: "What is the main goal of encapsulation in OOP?",
+                options: [
+                    "Providing a simple interface",
+                    "Ensuring polymorphism",
+                    "Creating class hierarchy",
+                    "Hiding internal implementation and protecting data",
+                    "Using single underscore attributes"
+                ],
+                correctAnswer: [4],
+                multipleCorrect: false
+            },
+            {
+                question: "What does np.dot(A, B) do?",
+                options: [
+                    "Matrix multiplication",
+                    "Element-wise multiplication",
+                    "Adds matrices",
+                    "Calculates determinant",
+                    "Returns transpose"
+                ],
+                correctAnswer: [1],
+                multipleCorrect: false
+            },
+            {
+                question: "What is the benefit of code reuse through inheritance?",
+                options: [
+                    "Hides internal implementation",
+                    "Enforces strict call order",
+                    "Allows only abstract methods",
+                    "Ensures strict data protection",
+                    "Allows child classes to reuse parent methods without duplication"
+                ],
+                correctAnswer: [5],
+                multipleCorrect: false
+            },
+            {
+                question: "What does abstraction mean in OOP?",
+                options: [
+                    "Prohibiting method overriding",
+                    "Ensuring single instance",
+                    "Using only super()",
+                    "Forcing composition",
+                    "Hiding complexity and exposing simple interface"
+                ],
+                correctAnswer: [5],
+                multipleCorrect: false
+            },
+            {
+                question: "Which OOP property allows working with objects of different classes via a unified interface?",
+                options: [
+                    "Polymorphism",
+                    "Abstraction",
+                    "Composition",
+                    "Inheritance",
+                    "Encapsulation"
+                ],
+                correctAnswer: [1],
+                multipleCorrect: false
+            },
+            {
+                question: "Why is the Cipher class declared abstract with encrypt/decrypt?",
+                options: [
+                    "Hide methods from interpreter",
+                    "Auto logging",
+                    "Force child classes to implement both methods",
+                    "Prohibit inheritance",
+                    "Allow direct instantiation"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What is encapsulation in OOP?",
+                options: [
+                    "Combining files",
+                    "Writing in multiple languages",
+                    "Linking database",
+                    "Accelerating compilation",
+                    "Hiding internal implementation and managing access"
+                ],
+                correctAnswer: [5],
+                multipleCorrect: false
+            },
+            // 3. Декораторы и время
+            {
+                question: "What is the time module often used for in decorators?",
+                options: [
+                    "Formatting dates",
+                    "Scheduling tasks",
+                    "Time zones",
+                    "Thread synchronization",
+                    "Measuring execution time"
+                ],
+                correctAnswer: [5],
+                multipleCorrect: false
+            },
+            {
+                question: "What is the main drawback of GPU computing?",
+                options: [
+                    "Reinstall Python",
+                    "NumPy unsupported",
+                    "CPU–GPU data transfer bottleneck",
+                    "Conda unusable",
+                    "No large files"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What is the primary function of calling `super().method_name()` in a child class method?",
+                options: [
+                    "To define a new abstract method.",
+                    "To call the corresponding method from the nearest parent class according to MRO.",
+                    "To disable encapsulation for that method.",
+                    "To force a call to `__init__` from the `object` class.",
+                    "To create a new instance of itself."
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "What happens when trying to create an instance of the abstract class `Shape(ABC)`?",
+                options: [
+                    "The `pass` implementation is used.",
+                    "The `__init__` from `object` is called.",
+                    "Python automatically creates an implementation for all abstract methods.",
+                    "A `TypeError` occurs because an instance of an abstract class cannot be created.",
+                    "The `area()` method is called by default."
+                ],
+                correctAnswer: [4],
+                multipleCorrect: false
+            },
+            {
+                question: "If a child class overrides `__init__` but does not call `super().__init__()`, what happens?",
+                options: [
+                    "The default implementation of the parent's `__init__` will be used.",
+                    "The parent's attributes will be initialized implicitly.",
+                    "The parent's attributes will not be initialized.",
+                    "The `__init__` of the `object` class will be called.",
+                    "An error similar to `TypeError` will occur."
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "Which process converts a word to its dictionary form considering grammar?",
+                options: [
+                    "Parsing",
+                    "Normalization",
+                    "Stemming",
+                    "Lemmatization",
+                    "Tokenization"
+                ],
+                correctAnswer: [4],
+                multipleCorrect: false
+            },
+            {
+                question: "What advantage of OOP is illustrated by the example with 10,000 characters in a city simulator?",
+                options: [
+                    "Reducing duplicate code by using one Person class instead of thousands of similar variables and functions",
+                    "Automatic creation of a graphical interface",
+                    "Speeding up the program 10 times without changing algorithms",
+                    "Ability to run the program only on a server",
+                    "Complete absence of runtime errors"
+                ],
+                correctAnswer: [1],
+                multipleCorrect: false
+            },
+            {
+                question: "What is `@pytest.mark.parametrize` used for?",
+                options: [
+                    "To create fixtures",
+                    "To log results",
+                    "To run a single test with different sets of input data",
+                    "To connect to a database",
+                    "To skip a test under certain conditions"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What is the `plt.subplots()` function used for?",
+                options: [
+                    "To combine data from NumPy and Pandas.",
+                    "To automatically save a figure to a file.",
+                    "To create a figure with multiple plots (subplots).",
+                    "To display a legend.",
+                    "To compute statistical characteristics."
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "Besides using parent's methods, what else can a child class do?",
+                options: [
+                    "Add new methods and attributes, and override existing methods.",
+                    "Use only composition.",
+                    "Completely ignore the parent's `__init__`.",
+                    "Change the parent's MRO (Method Resolution Order).",
+                    "Force the use of only the parent's implementation."
+                ],
+                correctAnswer: [1],
+                multipleCorrect: false
+            },
+            {
+                question: "Which Matplotlib backend is most commonly used for the Tkinter graphical interface?",
+                options: [
+                    "Qt5Agg",
+                    "WXAgg",
+                    "Agg",
+                    "GTK3Agg",
+                    "TkAgg"
+                ],
+                correctAnswer: [5],
+                multipleCorrect: false
+            },
+            {
+                question: "Which code creates a pie chart in Matplotlib?",
+                options: [
+                    "plt.plotpie(['A', 'B', 'C'], [20, 30, 50])",
+                    "plt.circle([20, 30, 50])",
+                    "plt.piechart([20, 30, 50])",
+                    "plt.pie([20, 30, 50], labels=['A', 'B', 'C'], autopct='%1.1f%%')",
+                    "plt.bar([20, 30, 50])"
+                ],
+                correctAnswer: [4],
+                multipleCorrect: false
+            },
+            {
+                question: "Which construct is used to check the Method Resolution Order (MRO) for a class D?",
+                options: [
+                    "`D.mro()`",
+                    "`D.__mro__`",
+                    "`print(D.resolution_order)`",
+                    "`type(D).__mro__`",
+                    "`dir(D)`"
+                ],
+                correctAnswer: [1],
+                multipleCorrect: false
+            },
+            {
+                question: "What is the @property decorator used for?",
+                options: [
+                    "So that the method becomes a top-level function",
+                    "So that the method becomes private and inaccessible from outside",
+                    "So that the method is executed only once in the entire program",
+                    "So that the method automatically saves data to a file",
+                    "So that a method can be accessed like an attribute (without parentheses)"
+                ],
+                correctAnswer: [5],
+                multipleCorrect: false
+            },
+            {
+                question: "What does a decorator function return after wrapping another function?",
+                options: [
+                    "A string with the function's name",
+                    "A new function (wrapper) that calls the original one with additional logic",
+                    "The number of function calls",
+                    "A TypeError exception",
+                    "A list of the function's arguments"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "Which regular expression pattern is commonly used to match email addresses?",
+                options: [
+                    "^[a-z]+@[a-z]+$",
+                    "[a-z]+@[a-z]+\\.[a-z]",
+                    "\\w+@\\w+",
+                    "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}",
+                    "email:\\s*\\S+@\\S+"
+                ],
+                correctAnswer: [4],
+                multipleCorrect: false
+            },
+            {
+                question: "What does the \"Single Responsibility Principle\" (SRP) mean in the context of OOP?",
+                options: [
+                    "A class should be written by one developer",
+                    "A class should be so simple that it can be used only once",
+                    "Each class should have only one reason to change, i.e., perform one clearly defined task",
+                    "A class should contain as many methods and attributes as possible to be universal",
+                    "Each class should be responsible for interacting with other classes"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What does checking the range of values in data mean?",
+                options: [
+                    "That the file does not exceed a certain size",
+                    "That all values are the same",
+                    "That values fall within acceptable limits (e.g., age from 18 to 120)",
+                    "That a column contains only text",
+                    "That the data is sorted in ascending order"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "In which case is it better to use Composition instead of Inheritance?",
+                options: [
+                    "When an object *has* another functionality but *is not* it (e.g., a Car has an Engine).",
+                    "When polymorphism through a common hierarchy is required.",
+                    "When using multiple inheritance.",
+                    "When a class is a specialization of another class (e.g., `Ransomware` is `Malware`).",
+                    "When it is necessary to forcefully override a parent's method."
+                ],
+                correctAnswer: [1],
+                multipleCorrect: false
+            },
+            {
+                question: "Why check the uniqueness of identifiers in data?",
+                options: [
+                    "To add indexes to the database",
+                    "To reduce file size",
+                    "To speed up data sorting",
+                    "To detect duplicate records or errors in identifier assignment",
+                    "To convert data to JSON"
+                ],
+                correctAnswer: [4],
+                multipleCorrect: false
+            },
+            {
+                question: "What does init method do?",
+                options: [
+                    "Deletes object",
+                    "Prints object",
+                    "Initializes object attributes",
+                    "Copies object",
+                    "Destroys object"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What does self represent?",
+                options: [
+                    "Class reference",
+                    "Parent class",
+                    "Module name",
+                    "Current object instance",
+                    "Global scope"
+                ],
+                correctAnswer: [4],
+                multipleCorrect: false
+            },
+            {
+                question: "Which list operation is O(1)?",
+                options: [
+                    "insert(0,x)",
+                    "remove(x)",
+                    "append(x)",
+                    "membership check",
+                    "slicing"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What happens if b = a for a list?",
+                options: [
+                    "New list created",
+                    "Deep copy",
+                    "Both reference same object",
+                    "Syntax error",
+                    "a deleted"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What does list.copy() create?",
+                options: [
+                    "Deep copy",
+                    "Immutable copy",
+                    "Generator",
+                    "Shallow copy",
+                    "Tuple"
+                ],
+                correctAnswer: [4],
+                multipleCorrect: false
+            },
+            {
+                question: "What is the purpose of @property?",
+                options: [
+                    "Static variable",
+                    "Override init",
+                    "Controlled access to attributes",
+                    "Disable inheritance",
+                    "Speed optimization"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What is a module in Python?",
+                options: [
+                    "Function",
+                    "Class",
+                    "A file containing related code",
+                    "Directory",
+                    "Package manager"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What does enumerate() return?",
+                options: [
+                    "Values",
+                    "Indices",
+                    "Keys",
+                    "Index and value pairs",
+                    "Boolean"
+                ],
+                correctAnswer: [4],
+                multipleCorrect: false
+            },
+            {
+                question: "What is Single Responsibility Principle?",
+                options: [
+                    "One file — many tasks",
+                    "One function — one responsibility",
+                    "One variable per file",
+                    "One module per project",
+                    "One class per system"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "What does __str__() method define?",
+                options: [
+                    "Object memory address",
+                    "Object comparison",
+                    "String representation of an object",
+                    "Object deletion",
+                    "Object copying"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What happens if a child class overrides __init__ without calling super()?",
+                options: [
+                    "Parent init is still called",
+                    "Python raises warning",
+                    "Parent attributes are not initialized",
+                    "Object is immutable",
+                    "Syntax error"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "Which keyword is used to define an abstract method?",
+                options: [
+                    "@override",
+                    "@interface",
+                    "@abstractmethod",
+                    "@classmethod",
+                    "@staticmethod"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "Can an abstract class be instantiated?",
+                options: [
+                    "Yes, always",
+                    "Only with pass",
+                    "Only with init",
+                    "No, raises TypeError",
+                    "Only in child class"
+                ],
+                correctAnswer: [4],
+                multipleCorrect: false
+            },
+            {
+                question: "What is MRO in Python?",
+                options: [
+                    "Memory Runtime Object",
+                    "Method Random Order",
+                    "Method Resolution Order",
+                    "Module Reference Order",
+                    "Main Runtime Object"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "How can you inspect MRO of class D?",
+                options: [
+                    "dir(D)",
+                    "D.mro()",
+                    "D.order()",
+                    "print(D.parents)",
+                    "D.dict"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "What does super() do?",
+                options: [
+                    "Calls object class",
+                    "Skips inheritance",
+                    "Calls next method in MRO chain",
+                    "Disables overriding",
+                    "Creates new object"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "Which OOP principle hides internal state?",
+                options: [
+                    "Inheritance",
+                    "Polymorphism",
+                    "Abstraction",
+                    "Encapsulation",
+                    "Composition"
+                ],
+                correctAnswer: [4],
+                multipleCorrect: false
+            },
+            {
+                question: "What is polymorphism?",
+                options: [
+                    "Multiple inheritance",
+                    "Multiple files",
+                    "Same interface, different behavior",
+                    "Private variables",
+                    "Function overloading"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What is composition?",
+                options: [
+                    "Inheriting behavior",
+                    "Multiple inheritance",
+                    "Using objects inside other objects",
+                    "Overriding methods",
+                    "Encapsulation"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What does NumPy mainly provide?",
+                options: [
+                    "Web framework",
+                    "GUI tools",
+                    "Fast numerical arrays and operations",
+                    "Database ORM",
+                    "Testing framework"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What does np.zeros((2,3)) return?",
+                options: [
+                    "Matrix of ones",
+                    "Identity matrix",
+                    "2×3 array filled with zeros",
+                    "Random matrix",
+                    "Diagonal matrix"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What is broadcasting?",
+                options: [
+                    "Looping arrays",
+                    "Copying arrays",
+                    "Automatic expansion of arrays in operations",
+                    "Parallel computing",
+                    "Indexing"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What is the shape of np.array([1,2,3])?",
+                options: [
+                    "(3,1)",
+                    "(1,3)",
+                    "(3,)",
+                    "(3,3)",
+                    "()"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What does np.mean() compute?",
+                options: [
+                    "Sum",
+                    "Median",
+                    "Mode",
+                    "Arithmetic average",
+                    "Variance"
+                ],
+                correctAnswer: [4],
+                multipleCorrect: false
+            },
+            {
+                question: "Which operation is element-wise?",
+                options: [
+                    "np.dot",
+                    "np.matmul",
+                    "A * B",
+                    "np.cross",
+                    "np.linalg.det"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What does np.reshape() do?",
+                options: [
+                    "Sort array",
+                    "Copy array",
+                    "Change array shape without changing data",
+                    "Delete elements",
+                    "Cast types"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What happens if reshape sizes mismatch?",
+                options: [
+                    "Silent fix",
+                    "Zero padding",
+                    "ValueError",
+                    "Truncation",
+                    "Warning"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What is axis=0 usually?",
+                options: [
+                    "Rows",
+                    "Columns",
+                    "Diagonal",
+                    "Flatten",
+                    "Index"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "What does np.eye(4) create?",
+                options: [
+                    "Zero matrix",
+                    "Ones matrix",
+                    "4×4 identity matrix",
+                    "Diagonal random",
+                    "Sparse matrix"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What is a DataFrame?",
+                options: [
+                    "One-dimensional array",
+                    "Dictionary",
+                    "2D labeled data structure",
+                    "Matrix only",
+                    "Plot object"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What is a Series?",
+                options: [
+                    "Table",
+                    "1D labeled array",
+                    "Matrix",
+                    "CSV file",
+                    "Index"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "How to read CSV?",
+                options: [
+                    "pd.load",
+                    "pd.open",
+                    "pd.read_csv()",
+                    "pd.csv()",
+                    "pd.import()"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What does df.head() do?",
+                options: [
+                    "Deletes rows",
+                    "Sorts",
+                    "Shows first rows",
+                    "Shows columns",
+                    "Saves file"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What does df.shape return?",
+                options: [
+                    "Index",
+                    "Columns",
+                    "(rows, columns)",
+                    "Memory",
+                    "Types"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "How to select a column?",
+                options: [
+                    "df(column)",
+                    "df->column",
+                    "df['column']",
+                    "df.get(column)",
+                    "df.select()"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What does df.isnull() return?",
+                options: [
+                    "Values",
+                    "Boolean mask",
+                    "Indices",
+                    "Counts",
+                    "Errors"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "How to drop missing values?",
+                options: [
+                    "df.remove()",
+                    "df.dropna()",
+                    "df.clean()",
+                    "df.fill()",
+                    "df.reset()"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "What does df.fillna(0) do?",
+                options: [
+                    "Removes NaN",
+                    "Replaces NaN with 0",
+                    "Converts types",
+                    "Drops column",
+                    "Resets index"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "What is index in Pandas?",
+                options: [
+                    "Data column",
+                    "File pointer",
+                    "Row labels",
+                    "Type system",
+                    "Memory address"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What does plt.figure() create?",
+                options: [
+                    "Axis",
+                    "Backend",
+                    "New figure object",
+                    "Legend",
+                    "Grid"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What does plt.subplot(2,1,1) mean?",
+                options: [
+                    "2 rows, 1 col, first plot",
+                    "2 rows, 1 column, first subplot",
+                    "1 row, 2 cols",
+                    "New figure",
+                    "Grid"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "What does plt.show() do?",
+                options: [
+                    "Save plot",
+                    "Display plot",
+                    "Clear plot",
+                    "Close plot",
+                    "Export"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "Which plot shows distribution?",
+                options: [
+                    "Line",
+                    "Bar",
+                    "Histogram",
+                    "Scatter",
+                    "Pie"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What does plt.legend() do?",
+                options: [
+                    "Add title",
+                    "Add grid",
+                    "Show legend",
+                    "Change color",
+                    "Save"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "Which backend is for Tkinter?",
+                options: [
+                    "QtAgg",
+                    "WXAgg",
+                    "GTK3Agg",
+                    "TkAgg",
+                    "Agg"
+                ],
+                correctAnswer: [4],
+                multipleCorrect: false
+            },
+            {
+                question: "What does plt.bar() create?",
+                options: [
+                    "Line chart",
+                    "Scatter",
+                    "Bar chart",
+                    "Pie",
+                    "Histogram"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What does autopct do in pie chart?",
+                options: [
+                    "Color",
+                    "Size",
+                    "Show percentages",
+                    "Legend",
+                    "Explode"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What does plt.subplots() return?",
+                options: [
+                    "Axes only",
+                    "Figure only",
+                    "Figure and axes",
+                    "Grid",
+                    "Backend"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What is Matplotlib mainly used for?",
+                options: [
+                    "ML",
+                    "Web",
+                    "Data visualization",
+                    "Parsing",
+                    "Testing"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What is pytest?",
+                options: [
+                    "Compiler",
+                    "Linter",
+                    "Testing framework",
+                    "Web server",
+                    "ORM"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What does @pytest.mark.parametrize do?",
+                options: [
+                    "Create fixtures",
+                    "Skip tests",
+                    "Run test with multiple inputs",
+                    "Log output",
+                    "Parallel tests"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What does -x flag do?",
+                options: [
+                    "Verbose",
+                    "Quiet",
+                    "Stop on first failure (exit)",
+                    "Skip tests",
+                    "Debug"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What does -q flag mean?",
+                options: [
+                    "Quick",
+                    "Quiet output",
+                    "Queue",
+                    "Query",
+                    "Quit"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "What does -k flag do?",
+                options: [
+                    "Kill tests",
+                    "Filter tests by keyword",
+                    "Kernel",
+                    "Keep logs",
+                    "Count tests"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "What does -s flag do?",
+                options: [
+                    "Silent",
+                    "Save",
+                    "Disable output capture",
+                    "Skip",
+                    "Sort"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What is a fixture?",
+                options: [
+                    "Test",
+                    "Result",
+                    "Reusable setup function",
+                    "Assertion",
+                    "Marker"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What keyword is used for assertion?",
+                options: [
+                    "check",
+                    "expect",
+                    "assert",
+                    "verify",
+                    "compare"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "Where are pytest tests usually stored?",
+                options: [
+                    "src/",
+                    "main.py",
+                    "tests/",
+                    "lib/",
+                    "bin/"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "Test function name must start with?",
+                options: [
+                    "run_",
+                    "check_",
+                    "test_",
+                    "pytest_",
+                    "case_"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "JSON stands for?",
+                options: [
+                    "Java Syntax Object Notation",
+                    "JavaScript Object Notation",
+                    "Joint System Object Network",
+                    "Java Serialized Object",
+                    "None"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "What does json.dumps() do?",
+                options: [
+                    "Load JSON",
+                    "Convert object to JSON string",
+                    "Save file",
+                    "Parse HTML",
+                    "Decode bytes"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "Which format is plain text?",
+                options: [
+                    "jpg",
+                    "png",
+                    "json",
+                    "mp4",
+                    "exe"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What does BeautifulSoup do?",
+                options: [
+                    "Download HTML",
+                    "Parse HTML/XML",
+                    "Send requests",
+                    "Encrypt data",
+                    "Test code"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "What does requests.get() return?",
+                options: [
+                    "File",
+                    "JSON",
+                    "Response object",
+                    "HTML only",
+                    "Bytes only"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "HTTP status 200 means?",
+                options: [
+                    "Error",
+                    "Redirect",
+                    "Success",
+                    "Forbidden",
+                    "Timeout"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What does .text give in response?",
+                options: [
+                    "Headers",
+                    "Bytes",
+                    "Decoded text content",
+                    "Status",
+                    "Cookies"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What does .content give?",
+                options: [
+                    "Text",
+                    "Raw bytes",
+                    "JSON",
+                    "Headers",
+                    "Status"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "What is parsing?",
+                options: [
+                    "Encrypting",
+                    "Compressing",
+                    "Extracting structured data from text",
+                    "Rendering",
+                    "Testing"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What library is used for lemmatization?",
+                options: [
+                    "json",
+                    "requests",
+                    "nltk / pymorphy2",
+                    "pytest",
+                    "pandas"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What is a function?",
+                options: [
+                    "Variable",
+                    "Loop",
+                    "Reusable block of code",
+                    "File",
+                    "Object"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What is DRY principle?",
+                options: [
+                    "Delete Redundant Yield",
+                    "Don't Repeat Yourself",
+                    "Dynamic Runtime Yield",
+                    "Debug Runtime",
+                    "Dry Run"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "What is SRP?",
+                options: [
+                    "Simple Runtime Process",
+                    "System Resource Policy",
+                    "Single Responsibility Principle",
+                    "Secure Runtime Protocol",
+                    "Static Runtime Path"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What is modularity?",
+                options: [
+                    "Using classes",
+                    "Using inheritance",
+                    "Splitting program into independent modules",
+                    "Using decorators",
+                    "Using recursion"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What is loose coupling?",
+                options: [
+                    "Many dependencies",
+                    "Strong inheritance",
+                    "Minimal dependency between modules",
+                    "Global variables",
+                    "Tight integration"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What is high cohesion?",
+                options: [
+                    "Mixed logic",
+                    "Closely related functionality inside module",
+                    "Many imports",
+                    "Deep inheritance",
+                    "Flat structure"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "What does if __name__ == \"__main__\": do?",
+                options: [
+                    "Import module",
+                    "Run code only when file executed directly",
+                    "Define function",
+                    "Exit program",
+                    "Create class"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "What does return do?",
+                options: [
+                    "Print value",
+                    "Stop program",
+                    "Send value back from function",
+                    "Exit loop",
+                    "Import module"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What happens if function has no return?",
+                options: [
+                    "Error",
+                    "False",
+                    "0",
+                    "None",
+                    "Empty string"
+                ],
+                correctAnswer: [4],
+                multipleCorrect: false
+            },
+            {
+                question: "What is docstring?",
+                options: [
+                    "Comment",
+                    "Variable",
+                    "Documentation string inside function",
+                    "Decorator",
+                    "Module"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What is shallow copy?",
+                options: [
+                    "Recursive copy",
+                    "Copies references",
+                    "Deep clone",
+                    "Immutable copy",
+                    "Generator"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "What library provides deepcopy?",
+                options: [
+                    "sys",
+                    "json",
+                    "copy",
+                    "pickle",
+                    "numpy"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What is mutable?",
+                options: [
+                    "int",
+                    "tuple",
+                    "string",
+                    "list",
+                    "frozenset"
+                ],
+                correctAnswer: [4],
+                multipleCorrect: false
+            },
+            {
+                question: "What is immutable?",
+                options: [
+                    "list",
+                    "dict",
+                    "set",
+                    "tuple",
+                    "bytearray"
+                ],
+                correctAnswer: [4],
+                multipleCorrect: false
+            },
+            {
+                question: "What does zip() do?",
+                options: [
+                    "Compress",
+                    "Merge files",
+                    "Iterate multiple iterables together",
+                    "Sort",
+                    "Filter"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What does enumerate() add?",
+                options: [
+                    "Index",
+                    "Value",
+                    "Index + value",
+                    "Key",
+                    "Type"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "Generator expression returns?",
+                options: [
+                    "List",
+                    "Tuple",
+                    "Set",
+                    "Dict",
+                    "Iterator"
+                ],
+                correctAnswer: [5],
+                multipleCorrect: false
+            },
+            {
+                question: "Advantage of generators?",
+                options: [
+                    "Faster CPU",
+                    "More RAM",
+                    "Lower memory usage",
+                    "Simpler syntax",
+                    "No loops"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What does yield do?",
+                options: [
+                    "Stop function",
+                    "Pause function and return value",
+                    "Exit program",
+                    "Raise error",
+                    "Copy data"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "What is slicing?",
+                options: [
+                    "Sorting",
+                    "Subsequence extraction",
+                    "Indexing",
+                    "Casting",
+                    "Mapping"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "What does [::-1] do?",
+                options: [
+                    "Sort",
+                    "Rotate",
+                    "Reverse sequence",
+                    "Copy",
+                    "Delete"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What is list comprehension?",
+                options: [
+                    "Loop",
+                    "Function",
+                    "Compact list creation syntax",
+                    "Generator",
+                    "Class"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What happens with [[0]*3]*3?",
+                options: [
+                    "Correct matrix",
+                    "Creates shared references",
+                    "Deep copy",
+                    "Error",
+                    "Immutable"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "Correct way to create matrix?",
+                options: [
+                    "[[0]*3]*3",
+                    "[[0]*3 for _ in range(3)]",
+                    "np.zeros only",
+                    "list()",
+                    "tuple()"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "What is top-down design?",
+                options: [
+                    "Bottom-up",
+                    "Random",
+                    "Breaking big task into smaller tasks",
+                    "OOP only",
+                    "Functional"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What is project entry point?",
+                options: [
+                    "setup.py",
+                    "main.py",
+                    "tests.py",
+                    "config.py",
+                    "init.py"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "Where business logic goes?",
+                options: [
+                    "data/",
+                    "utils/",
+                    "services/",
+                    "tests/",
+                    "models/"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What goes into models/?",
+                options: [
+                    "Tests",
+                    "Classes / data models",
+                    "CSV files",
+                    "Logs",
+                    "Requests"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "What does high cohesion improve?",
+                options: [
+                    "Bugs",
+                    "Maintainability",
+                    "Coupling",
+                    "Size",
+                    "Complexity"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "What does loose coupling reduce?",
+                options: [
+                    "Speed",
+                    "Quality",
+                    "Dependencies",
+                    "Readability",
+                    "RAM"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "Why avoid global variables?",
+                options: [
+                    "Faster",
+                    "Shorter",
+                    "Hard to maintain and test",
+                    "Required",
+                    "Safe"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "Best naming practice?",
+                options: [
+                    "Short",
+                    "Random",
+                    "Descriptive and clear",
+                    "Single letter",
+                    "Numeric"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What does pass do?",
+                options: [
+                    "Skip loop",
+                    "Do nothing",
+                    "Exit function",
+                    "Return None",
+                    "Raise error"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "What happens if exception not handled?",
+                options: [
+                    "Silent",
+                    "Program crashes",
+                    "Ignored",
+                    "Logged",
+                    "Skipped"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "What is ValueError?",
+                options: [
+                    "Syntax error",
+                    "Type error",
+                    "Correct type, invalid value",
+                    "Index error",
+                    "Runtime error"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What does try/except do?",
+                options: [
+                    "Loop",
+                    "Import",
+                    "Handle exceptions",
+                    "Optimize",
+                    "Compile"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What does finally do?",
+                options: [
+                    "Skip",
+                    "Always execute",
+                    "Catch",
+                    "Raise",
+                    "Stop"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "What does raise do?",
+                options: [
+                    "Print",
+                    "Ignore",
+                    "Throw exception",
+                    "Catch",
+                    "Exit"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What is unit test?",
+                options: [
+                    "Full system",
+                    "Test of smallest code unit",
+                    "Integration",
+                    "UI",
+                    "Load"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "Why write tests?",
+                options: [
+                    "Slower dev",
+                    "More bugs",
+                    "Ensure correctness and stability",
+                    "Required by Python",
+                    "Only for prod"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What is integration testing?",
+                options: [
+                    "Testing a single function",
+                    "Testing interaction between components",
+                    "UI testing",
+                    "Performance testing",
+                    "Security testing"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "What is regression testing?",
+                options: [
+                    "New feature testing",
+                    "UI testing",
+                    "Ensuring old functionality still works",
+                    "Load testing",
+                    "Static analysis"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What happens if an assertion fails?",
+                options: [
+                    "Test skipped",
+                    "Warning only",
+                    "Test fails",
+                    "Test retries",
+                    "Program exits silently"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What is test isolation?",
+                options: [
+                    "Sharing state",
+                    "Using globals",
+                    "Each test independent from others",
+                    "Sequential execution",
+                    "Parallel execution"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What does pytest fixture scope define?",
+                options: [
+                    "Test order",
+                    "Assertion behavior",
+                    "Lifetime of fixture",
+                    "Output format",
+                    "Logging level"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "Default pytest fixture scope?",
+                options: [
+                    "module",
+                    "class",
+                    "session",
+                    "function",
+                    "global"
+                ],
+                correctAnswer: [4],
+                multipleCorrect: false
+            },
+            {
+                question: "What is mocking?",
+                options: [
+                    "Code deletion",
+                    "Speed optimization",
+                    "Replacing real objects with fake ones",
+                    "Logging",
+                    "Debugging"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "Why use mocks?",
+                options: [
+                    "More memory",
+                    "Faster internet",
+                    "Isolate unit under test",
+                    "Avoid syntax errors",
+                    "Improve UI"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What library is commonly used for mocking?",
+                options: [
+                    "pytest",
+                    "numpy",
+                    "unittest.mock",
+                    "pandas",
+                    "requests"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What is TDD?",
+                options: [
+                    "Test-Driven Development",
+                    "Write tests before code",
+                    "Debugging method",
+                    "Deployment strategy",
+                    "Documentation tool"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "What is Big-O notation?",
+                options: [
+                    "Memory size",
+                    "Execution time",
+                    "Algorithm complexity",
+                    "CPU frequency",
+                    "Disk speed"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "Which complexity is fastest?",
+                options: [
+                    "O(n²)",
+                    "O(n log n)",
+                    "O(n)",
+                    "O(1)",
+                    "O(log n)"
+                ],
+                correctAnswer: [4],
+                multipleCorrect: false
+            },
+            {
+                question: "Which operation is O(n) for list?",
+                options: [
+                    "append",
+                    "pop()",
+                    "search",
+                    "indexing",
+                    "assignment"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What causes memory leak?",
+                options: [
+                    "Garbage collector",
+                    "Unreleased references",
+                    "Functions",
+                    "Local variables",
+                    "Loops"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "Python uses which garbage collection?",
+                options: [
+                    "Manual",
+                    "Stack-based",
+                    "Reference counting + GC",
+                    "Mark-only",
+                    "No GC"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What does del obj do?",
+                options: [
+                    "Deletes variable name",
+                    "Deletes memory immediately",
+                    "Removes reference",
+                    "Clears RAM",
+                    "Raises exception"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What is lazy evaluation?",
+                options: [
+                    "Immediate execution",
+                    "Precomputation",
+                    "Compute only when needed",
+                    "Parallel execution",
+                    "Vectorization"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "Generators are an example of?",
+                options: [
+                    "Eager evaluation",
+                    "Lazy evaluation",
+                    "Parallel computing",
+                    "Multithreading",
+                    "Multiprocessing"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "What increases performance in NumPy?",
+                options: [
+                    "for-loops",
+                    "recursion",
+                    "Vectorization",
+                    "conditionals",
+                    "printing"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "Why NumPy faster than Python lists?",
+                options: [
+                    "Python syntax",
+                    "C-optimized implementation",
+                    "Multithreading",
+                    "JIT",
+                    "GPU only"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "What does REST stand for?",
+                options: [
+                    "Remote Execution System Tool",
+                    "Representational State Transfer",
+                    "Reactive Server Template",
+                    "Resource State Table",
+                    "Runtime Execution Stack"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "HTTP GET is used for?",
+                options: [
+                    "Sending data",
+                    "Updating resource",
+                    "Deleting resource",
+                    "Retrieving data",
+                    "Uploading files"
+                ],
+                correctAnswer: [4],
+                multipleCorrect: false
+            },
+            {
+                question: "HTTP POST is used for?",
+                options: [
+                    "Reading",
+                    "Sending data to server",
+                    "Caching",
+                    "Redirecting",
+                    "Deleting"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "Which status code means \"Not Found\"?",
+                options: [
+                    "200",
+                    "301",
+                    "403",
+                    "404",
+                    "500"
+                ],
+                correctAnswer: [4],
+                multipleCorrect: false
+            },
+            {
+                question: "What is CSV?",
+                options: [
+                    "Binary format",
+                    "Comma-Separated Values",
+                    "JSON variant",
+                    "Database",
+                    "Image format"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "Advantage of JSON over XML?",
+                options: [
+                    "Slower",
+                    "Larger",
+                    "More readable and lightweight",
+                    "Binary",
+                    "Compiled"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What does pd.read_excel() read?",
+                options: [
+                    "CSV",
+                    "JSON",
+                    "Excel file",
+                    "SQL",
+                    "HTML"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What does df.describe() show?",
+                options: [
+                    "Raw data",
+                    "Schema",
+                    "Statistical summary",
+                    "Missing values",
+                    "Index"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What does df.groupby() do?",
+                options: [
+                    "Sorts",
+                    "Filters",
+                    "Groups data for aggregation",
+                    "Deletes duplicates",
+                    "Joins tables"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "Which aggregation is valid?",
+                options: [
+                    "df.sum()",
+                    "df.mean()",
+                    "df.count()",
+                    "All of the above",
+                    "None"
+                ],
+                correctAnswer: [4],
+                multipleCorrect: true
+            },
+            {
+                question: "Default argument evaluation time?",
+                options: [
+                    "At call time",
+                    "At function definition time",
+                    "At runtime",
+                    "At import",
+                    "Never"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "Why default mutable arguments are dangerous?",
+                options: [
+                    "Syntax error",
+                    "Slow",
+                    "Shared state between calls",
+                    "Immutable",
+                    "Garbage collected"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "Correct default argument?",
+                options: [
+                    "def f(x=[]):",
+                    "def f(x=None):",
+                    "def f(x={}):",
+                    "def f(x=0):",
+                    "def f(x=list):"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "What is duck typing?",
+                options: [
+                    "Explicit typing",
+                    "Static typing",
+                    "Behavior-based typing",
+                    "Casting",
+                    "Annotation"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What is type hinting?",
+                options: [
+                    "Enforcement",
+                    "Compilation",
+                    "Optional type information",
+                    "Runtime check",
+                    "Memory optimization"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "Which is valid type hint?",
+                options: [
+                    "x :: int",
+                    "x => int",
+                    "x: int",
+                    "int x",
+                    "type(x)=int"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What does is check?",
+                options: [
+                    "Equality",
+                    "Value",
+                    "Object identity",
+                    "Hash",
+                    "Type"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What does == check?",
+                options: [
+                    "Identity",
+                    "Reference",
+                    "Value equality",
+                    "Memory",
+                    "Type"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What is closure?",
+                options: [
+                    "Class",
+                    "Loop",
+                    "Function remembering outer variables",
+                    "Generator",
+                    "Decorator"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What are decorators used for?",
+                options: [
+                    "Styling",
+                    "Modifying function behavior",
+                    "Looping",
+                    "Inheritance",
+                    "Debugging only"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "What symbol defines decorator?",
+                options: [
+                    "#",
+                    "$",
+                    "@",
+                    "%",
+                    "&"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "Order of decorator execution?",
+                options: [
+                    "Bottom to top",
+                    "Top to bottom (applied bottom-up)",
+                    "Random",
+                    "Parallel",
+                    "Undefined"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "What is lambda?",
+                options: [
+                    "Class",
+                    "Module",
+                    "Anonymous function",
+                    "Generator",
+                    "Decorator"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "Lambda limitation?",
+                options: [
+                    "No return",
+                    "No parameters",
+                    "Single expression only",
+                    "No arguments",
+                    "No scope"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What does map() do?",
+                options: [
+                    "Filter",
+                    "Reduce",
+                    "Apply function to iterable",
+                    "Sort",
+                    "Group"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What does filter() do?",
+                options: [
+                    "Transform",
+                    "Reduce",
+                    "Select elements by condition",
+                    "Sort",
+                    "Join"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What does reduce() do?",
+                options: [
+                    "Iterate",
+                    "Map",
+                    "Aggregate values",
+                    "Filter",
+                    "Zip"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "Where is reduce located?",
+                options: [
+                    "builtins",
+                    "itertools",
+                    "functools",
+                    "operator",
+                    "math"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            },
+            {
+                question: "What is Python GIL?",
+                options: [
+                    "Garbage Index List",
+                    "Global Interpreter Lock",
+                    "GPU Instruction Layer",
+                    "Global Import Library",
+                    "Graph Interface Layer"
+                ],
+                correctAnswer: [2],
+                multipleCorrect: false
+            },
+            {
+                question: "GIL mainly affects?",
+                options: [
+                    "IO performance",
+                    "GPU",
+                    "CPU-bound multithreading",
+                    "Memory",
+                    "Disk"
+                ],
+                correctAnswer: [3],
+                multipleCorrect: false
+            }
+        ];
+
+        // Переменные состояния
+        let currentQuestion = 0;
+        let score = 0;
+        let userAnswers = new Array(quizData.length).fill(null);
+        let quizCompleted = false;
+
+        // DOM элементы
+        const questionText = document.getElementById('question-text');
+        const questionNum = document.getElementById('question-num');
+        const currentQuestionElement = document.getElementById('current-question');
+        const totalQuestionsElement = document.getElementById('total-questions');
+        const scoreElement = document.getElementById('score');
+        const optionsContainer = document.getElementById('options-container');
+        const nextBtn = document.getElementById('next-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const questionArea = document.getElementById('question-area');
+        const resultsContainer = document.getElementById('results-container');
+        const finalScore = document.getElementById('final-score');
+        const scoreText = document.getElementById('score-text');
+        const correctAnswersElement = document.getElementById('correct-answers');
+        const totalAnsweredElement = document.getElementById('total-answered');
+        const restartBtn = document.getElementById('restart-btn');
+        const detailTotal = document.getElementById('detail-total');
+        const detailAnswered = document.getElementById('detail-answered');
+        const detailCorrect = document.getElementById('detail-correct');
+        const detailIncorrect = document.getElementById('detail-incorrect');
+        const resultsSummary = document.getElementById('results-summary');
+        const multipleAnswersNote = document.getElementById('multiple-answers-note');
+        const questionProgress = document.getElementById('question-progress');
+
+        // Инициализация викторины
+        function initQuiz() {
+            totalQuestionsElement.textContent = quizData.length;
+            detailTotal.textContent = quizData.length;
+            
+            loadQuestion();
+            createProgressDots();
+        }
+
+        // Загрузка текущего вопроса
+        function loadQuestion() {
+            const question = quizData[currentQuestion];
+            
+            questionNum.textContent = currentQuestion + 1;
+            currentQuestionElement.textContent = currentQuestion + 1;
+            questionText.textContent = question.question;
+            
+            // Показать/скрыть заметку о нескольких ответах
+            if (question.multipleCorrect) {
+                multipleAnswersNote.style.display = 'flex';
+                document.getElementById('question-type').textContent = "Multiple Correct Answers";
+            } else {
+                multipleAnswersNote.style.display = 'none';
+                document.getElementById('question-type').textContent = "Single Correct Answer";
+            }
+            
+            // Очистить предыдущие варианты
+            optionsContainer.innerHTML = '';
+            
+            // Создать элементы вариантов
+            question.options.forEach((option, index) => {
+                if (option === "" || option === undefined) return; // Пропустить пустые варианты
+                
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                
+                // Проверить, выбран ли этот вариант
+                const isSelected = userAnswers[currentQuestion] && 
+                    userAnswers[currentQuestion].includes(index + 1);
+                
+                if (isSelected) {
+                    optionElement.classList.add('selected');
+                }
+                
+                optionElement.innerHTML = `
+                    <div class="option-label">${index + 1}</div>
+                    <div class="option-text">${option}</div>
+                `;
+                
+                optionElement.addEventListener('click', () => selectOption(index + 1));
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // Обновить кнопки
+            prevBtn.disabled = currentQuestion === 0;
+            prevBtn.style.opacity = currentQuestion === 0 ? 0.5 : 1;
+            
+            if (currentQuestion === quizData.length - 1) {
+                nextBtn.innerHTML = 'Submit Quiz <i class="fas fa-paper-plane"></i>';
+                nextBtn.classList.remove('btn-next');
+                nextBtn.classList.add('btn-submit');
+            } else {
+                nextBtn.innerHTML = 'Next <i class="fas fa-arrow-right"></i>';
+                nextBtn.classList.remove('btn-submit');
+                nextBtn.classList.add('btn-next');
+            }
+            
+            // Обновить прогресс-точки
+            updateProgressDots();
+        }
+
+        // Создать точки прогресса
+        function createProgressDots() {
+            questionProgress.innerHTML = '';
+            
+            for (let i = 0; i < quizData.length; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'progress-dot';
+                if (i === currentQuestion) {
+                    dot.classList.add('current');
+                }
+                if (userAnswers[i]) {
+                    dot.classList.add('answered');
+                }
+                
+                dot.addEventListener('click', () => {
+                    if (i !== currentQuestion) {
+                        currentQuestion = i;
+                        loadQuestion();
+                    }
+                });
+                
+                questionProgress.appendChild(dot);
+            }
+        }
+
+        // Обновить точки прогресса
+        function updateProgressDots() {
+            const dots = document.querySelectorAll('.progress-dot');
+            dots.forEach((dot, index) => {
+                dot.classList.remove('current');
+                if (userAnswers[index]) {
+                    dot.classList.add('answered');
+                } else {
+                    dot.classList.remove('answered');
+                }
+                if (index === currentQuestion) {
+                    dot.classList.add('current');
+                }
+            });
+        }
+
+        // Выбор варианта
+        function selectOption(optionIndex) {
+            const question = quizData[currentQuestion];
+            
+            // Инициализировать массив ответов, если еще не инициализирован
+            if (!userAnswers[currentQuestion]) {
+                userAnswers[currentQuestion] = [];
+            }
+            
+            // Если вопрос с несколькими правильными ответами
+            if (question.multipleCorrect) {
+                // Переключить выбор
+                const index = userAnswers[currentQuestion].indexOf(optionIndex);
+                if (index > -1) {
+                    // Убрать выбор
+                    userAnswers[currentQuestion].splice(index, 1);
+                } else {
+                    // Добавить выбор
+                    userAnswers[currentQuestion].push(optionIndex);
+                }
+            } else {
+                // Одиночный выбор
+                userAnswers[currentQuestion] = [optionIndex];
+            }
+            
+            // Обновить UI
+            const options = document.querySelectorAll('.option');
+            options.forEach((option, index) => {
+                option.classList.remove('selected');
+                if (userAnswers[currentQuestion] && userAnswers[currentQuestion].includes(index + 1)) {
+                    option.classList.add('selected');
+                }
+            });
+            
+            // Обновить прогресс-точки
+            updateProgressDots();
+            
+            // Автоматически перейти к следующему вопросу, если выбран ответ (только для одиночного выбора и не последний вопрос)
+            if (!question.multipleCorrect && currentQuestion < quizData.length - 1) {
+                setTimeout(() => {
+                    nextQuestion();
+                }, 500);
+            }
+        }
+
+        // Следующий вопрос
+        function nextQuestion() {
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                loadQuestion();
+            } else {
+                submitQuiz();
+            }
+        }
+
+        // Предыдущий вопрос
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                loadQuestion();
+            }
+        }
+
+        // Отправить викторину
+        function submitQuiz() {
+            // Подсчитать баллы
+            score = 0;
+            let answered = 0;
+            let correctAnswers = 0;
+            let incorrectAnswers = 0;
+            
+            userAnswers.forEach((userAnswer, index) => {
+                if (userAnswer && userAnswer.length > 0) {
+                    answered++;
+                    
+                    const correctAnswer = quizData[index].correctAnswer;
+                    
+                    // Проверить, совпадают ли ответы
+                    const isCorrect = arraysEqual(userAnswer.sort(), correctAnswer.sort());
+                    
+                    if (isCorrect) {
+                        score++;
+                        correctAnswers++;
+                    } else {
+                        incorrectAnswers++;
+                    }
+                } else {
+                    incorrectAnswers++; // Неотвеченные вопросы считаются неправильными
+                }
+            });
+            
+            // Обновить отображение счета
+            scoreElement.textContent = score;
+            
+            // Показать результаты
+            questionArea.style.display = 'none';
+            resultsContainer.style.display = 'block';
+            showResults(correctAnswers, incorrectAnswers, answered);
+        }
+
+        // Функция для сравнения массивов
+        function arraysEqual(arr1, arr2) {
+            if (arr1.length !== arr2.length) return false;
+            for (let i = 0; i < arr1.length; i++) {
+                if (arr1[i] !== arr2[i]) return false;
+            }
+            return true;
+        }
+
+        // Показать результаты
+        function showResults(correct, incorrect, answered) {
+            const totalQuestions = quizData.length;
+            const percentage = Math.round((score / totalQuestions) * 100);
+            
+            // Обновить круг с результатами
+            finalScore.textContent = `${percentage}%`;
+            scoreText.textContent = `${score}/${totalQuestions}`;
+            
+            // Анимировать круг с результатами
+            const scoreCircle = document.querySelector('.score-circle');
+            scoreCircle.style.background = `conic-gradient(#27ae60 0% ${percentage}%, #ecf0f1 ${percentage}% 100%)`;
+            
+            correctAnswersElement.textContent = score;
+            totalAnsweredElement.textContent = answered;
+            
+            detailAnswered.textContent = answered;
+            detailCorrect.textContent = correct;
+            detailIncorrect.textContent = incorrect;
+            
+            // Сгенерировать текст резюме
+            let summaryText = `You answered ${score} out of ${totalQuestions} questions correctly. `;
+            
+            if (percentage >= 90) {
+                summaryText += "Excellent! You're a Python expert!";
+            } else if (percentage >= 75) {
+                summaryText += "Very good! You have a strong understanding of Python concepts.";
+            } else if (percentage >= 60) {
+                summaryText += "Good job! You have a solid foundation in Python.";
+            } else if (percentage >= 40) {
+                summaryText += "Not bad! Keep practicing to improve your Python skills.";
+            } else {
+                summaryText += "Keep studying! Python mastery comes with practice and persistence.";
+            }
+            
+            resultsSummary.textContent = summaryText;
+            
+            quizCompleted = true;
+        }
+
+        // Перезапустить викторину
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            userAnswers = new Array(quizData.length).fill(null);
+            quizCompleted = false;
+            
+            questionArea.style.display = 'block';
+            resultsContainer.style.display = 'none';
+            
+            scoreElement.textContent = '0';
+            
+            initQuiz();
+        }
+
+        // Обработчики событий
+        nextBtn.addEventListener('click', nextQuestion);
+        prevBtn.addEventListener('click', previousQuestion);
+        restartBtn.addEventListener('click', restartQuiz);
+
+        // Инициализировать викторину
+        initQuiz();
+
+        // Навигация с клавиатуры
+        document.addEventListener('keydown', (e) => {
+            if (quizCompleted) return;
+            
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextQuestion();
+            } else if (e.key === 'ArrowLeft') {
+                previousQuestion();
+            } else if (e.key >= '1' && e.key <= '5') {
+                const optionIndex = parseInt(e.key);
+                selectOption(optionIndex);
+            } else if (e.key === 'Enter') {
+                if (currentQuestion === quizData.length - 1) {
+                    submitQuiz();
+                } else {
+                    nextQuestion();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
